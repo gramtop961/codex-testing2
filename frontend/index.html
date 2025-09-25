@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Real Estate Commission Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Real Estate Commission Tracker</h1>
+      <p>Track agent commissions and recent transactions in one place.</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Add Agent</h2>
+        <form id="agent-form">
+          <label>
+            Name
+            <input type="text" name="name" required />
+          </label>
+          <label>
+            Brokerage
+            <input type="text" name="brokerage" />
+          </label>
+          <label>
+            Default Commission %
+            <input type="number" name="commission_rate" min="0" max="100" step="0.01" required />
+          </label>
+          <button type="submit">Save Agent</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Log Transaction</h2>
+        <form id="transaction-form">
+          <label>
+            Property Address
+            <input type="text" name="property_address" required />
+          </label>
+          <label>
+            Closing Date
+            <input type="date" name="closing_date" required />
+          </label>
+          <label>
+            Sale Price
+            <input type="number" name="sale_price" min="0" step="0.01" required />
+          </label>
+          <label>
+            Agent
+            <select name="agent_id" required></select>
+          </label>
+          <label>
+            Commission Override %
+            <input type="number" name="commission_rate" min="0" max="100" step="0.01" />
+          </label>
+          <button type="submit">Log Transaction</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Agents</h2>
+        <table id="agents-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Brokerage</th>
+              <th>Default %</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>Recent Transactions</h2>
+        <table id="transactions-table">
+          <thead>
+            <tr>
+              <th>Address</th>
+              <th>Closing Date</th>
+              <th>Agent</th>
+              <th>Sale Price</th>
+              <th>Commission</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>Commission Summary</h2>
+        <table id="summary-table">
+          <thead>
+            <tr>
+              <th>Agent</th>
+              <th>Brokerage</th>
+              <th>Transactions</th>
+              <th>Total Sales</th>
+              <th>Total Commission</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Grand Totals</td>
+              <td id="grand-total-sales">$0</td>
+              <td id="grand-total-commission">$0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      <small>Backend must be running at <code>http://localhost:8000</code>.</small>
+    </footer>
+
+    <script src="main.js" type="module"></script>
+  </body>
+</html>
